@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import 'theme.dart';
 import '../features/splash/splash_screen.dart';
 
 class SpeakForMeApp extends StatelessWidget {
@@ -9,6 +11,15 @@ class SpeakForMeApp extends StatelessWidget {
     return MaterialApp(
       title: 'SpeakForMe',
       debugShowCheckedModeBanner: false,
+
+      theme: ThemeData(
+        scaffoldBackgroundColor: AppColors.background,
+
+        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
+
+        useMaterial3: true,
+      ),
+
       home: const SplashScreen(),
     );
   }
