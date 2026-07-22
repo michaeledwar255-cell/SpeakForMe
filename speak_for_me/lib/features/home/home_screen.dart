@@ -1,10 +1,30 @@
 import 'package:flutter/material.dart';
 
 import '../../core/data/communication_items.dart';
+import '../../services/text_to_speech_service.dart';
 import '../../shared/widgets/action_card.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final TextToSpeechService tts = TextToSpeechService();
+
+  @override
+  void initState() {
+    super.initState();
+    tts.initialize();
+  }
+
+  @override
+  void dispose() {
+    tts.stop();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,8 +60,8 @@ class HomeScreen extends StatelessWidget {
                     return ActionCard(
                       icon: item.icon,
                       title: item.title,
-                      onTap: () {
-                        // هنضيف الصوت هنا
+                      onTap: () async {
+                        await tts.speak(item.phrase);
                       },
                     );
                   },
