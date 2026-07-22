@@ -4,7 +4,7 @@ class TextToSpeechService {
   final FlutterTts _tts = FlutterTts();
 
   Future<void> initialize() async {
-    await _tts.setLanguage("ar");
+    await _tts.setLanguage("ar-EG");
     await _tts.setSpeechRate(0.45);
     await _tts.setPitch(1.0);
     await _tts.awaitSpeakCompletion(true);

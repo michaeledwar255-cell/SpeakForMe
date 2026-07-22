@@ -1,30 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../core/data/communication_items.dart';
-import '../../services/text_to_speech_service.dart';
-import '../../shared/widgets/action_card.dart';
+import '../../shared/widgets/category_card.dart';
 
-class HomeScreen extends StatefulWidget {
+import '../categories/basic_needs_screen.dart';
+import '../categories/feelings_screen.dart';
+import '../categories/emergency_screen.dart';
+import '../categories/additional_needs_screen.dart';
+
+class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
-
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  final TextToSpeechService tts = TextToSpeechService();
-
-  @override
-  void initState() {
-    super.initState();
-    tts.initialize();
-  }
-
-  @override
-  void dispose() {
-    tts.stop();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +16,7 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(title: const Text("SpeakForMe"), centerTitle: true),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(16),
           child: Column(
             children: [
               const SizedBox(height: 10),
@@ -45,26 +29,64 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 20),
 
               Expanded(
-                child: GridView.builder(
-                  padding: const EdgeInsets.only(top: 8),
-                  itemCount: communicationItems.length,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 8,
-                    mainAxisSpacing: 8,
-                    childAspectRatio: 1.1,
-                  ),
-                  itemBuilder: (context, index) {
-                    final item = communicationItems[index];
-
-                    return ActionCard(
-                      icon: item.icon,
-                      title: item.title,
-                      onTap: () async {
-                        await tts.speak(item.phrase);
+                child: GridView.count(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: 1.1,
+                  children: [
+                    CategoryCard(
+                      title: "الاحتياجات الأساسية",
+                      icon: Icons.favorite,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const BasicNeedsScreen(),
+                          ),
+                        );
                       },
-                    );
-                  },
+                    ),
+
+                    CategoryCard(
+                      title: "المشاعر",
+                      icon: Icons.emoji_emotions,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const FeelingsScreen(),
+                          ),
+                        );
+                      },
+                    ),
+
+                    CategoryCard(
+                      title: "الطوارئ",
+                      icon: Icons.emergency,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const EmergencyScreen(),
+                          ),
+                        );
+                      },
+                    ),
+
+                    CategoryCard(
+                      title: "احتياجات إضافية",
+                      icon: Icons.apps,
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const AdditionalNeedsScreen(),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
                 ),
               ),
             ],
