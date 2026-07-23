@@ -33,7 +33,7 @@ class HomeScreen extends StatelessWidget {
                   crossAxisCount: 2,
                   crossAxisSpacing: 12,
                   mainAxisSpacing: 12,
-                  childAspectRatio: 1.1,
+                  childAspectRatio: 0.95,
                   children: [
                     CategoryCard(
                       title: "الاحتياجات الأساسية",

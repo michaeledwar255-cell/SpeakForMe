@@ -1,58 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../core/data/communication_items.dart';
-import '../../services/text_to_speech_service.dart';
-import '../../shared/widgets/action_card.dart';
+import 'category_screen.dart';
 
-class EmergencyScreen extends StatefulWidget {
+class EmergencyScreen extends StatelessWidget {
   const EmergencyScreen({super.key});
 
   @override
-  State<EmergencyScreen> createState() => _EmergencyScreenState();
-}
-
-class _EmergencyScreenState extends State<EmergencyScreen> {
-  final TextToSpeechService tts = TextToSpeechService();
-
-  @override
-  void initState() {
-    super.initState();
-    tts.initialize();
-  }
-
-  @override
-  void dispose() {
-    tts.stop();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text("الطوارئ"), centerTitle: true),
-      body: Padding(
-        padding: const EdgeInsets.all(12),
-        child: GridView.builder(
-          itemCount: emergency.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 8,
-            mainAxisSpacing: 8,
-            childAspectRatio: 1.1,
-          ),
-          itemBuilder: (context, index) {
-            final item = emergency[index];
-
-            return ActionCard(
-              icon: item.icon,
-              title: item.title,
-              onTap: () async {
-                await tts.speak(item.phrase);
-              },
-            );
-          },
-        ),
-      ),
-    );
+    return CategoryScreen(title: "الطوارئ", items: emergency);
   }
 }
