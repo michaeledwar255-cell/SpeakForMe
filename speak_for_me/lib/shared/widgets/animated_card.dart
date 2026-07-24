@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class AnimatedCard extends StatefulWidget {
   final Widget child;
@@ -31,10 +32,12 @@ class _AnimatedCardState extends State<AnimatedCard> {
     });
   }
 
-  void _tapUp(TapUpDetails details) {
+  void _tapUp(TapUpDetails details) async {
     setState(() {
       _scale = 1;
     });
+
+    await HapticFeedback.selectionClick();
 
     widget.onTap();
   }
@@ -49,6 +52,8 @@ class _AnimatedCardState extends State<AnimatedCard> {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: widget.borderRadius,
+          splashColor: Theme.of(context).primaryColor.withValues(alpha: 0.15),
+          highlightColor: Colors.transparent,
           onTap: () {},
           onTapDown: _tapDown,
           onTapCancel: _tapCancel,

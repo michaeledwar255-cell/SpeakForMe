@@ -3,15 +3,24 @@ import 'package:flutter_tts/flutter_tts.dart';
 class TextToSpeechService {
   final FlutterTts _tts = FlutterTts();
 
+  bool _isInitialized = false;
+
   Future<void> initialize() async {
-    await _tts.setLanguage("ar-EG");
+    if (_isInitialized) return;
+
+    _isInitialized = true;
+
+    await _tts.setLanguage("ar");
     await _tts.setSpeechRate(0.45);
     await _tts.setPitch(1.0);
     await _tts.awaitSpeakCompletion(true);
   }
 
   Future<void> speak(String text) async {
+    // وقف أي نطق حالي
     await _tts.stop();
+
+    // ابدأ الجملة الجديدة
     await _tts.speak(text);
   }
 
