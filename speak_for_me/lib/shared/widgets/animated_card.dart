@@ -17,50 +17,55 @@ class AnimatedCard extends StatefulWidget {
   State<AnimatedCard> createState() => _AnimatedCardState();
 }
 
-class _AnimatedCardState extends State<AnimatedCard> {
-  double _scale = 1;
+class _AnimatedCardState extends State<AnimatedCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
 
-  void _tapDown(TapDownDetails details) {
-    setState(() {
-      _scale = 0.96;
-    });
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 180),
+      lowerBound: 0.94,
+      upperBound: 1.03,
+      value: 1,
+    );
   }
 
-  void _tapCancel() {
-    setState(() {
-      _scale = 1;
-    });
-  }
-
-  void _tapUp(TapUpDetails details) async {
-    setState(() {
-      _scale = 1;
-    });
-
+  Future<void> _animate() async {
     await HapticFeedback.selectionClick();
+
+    await _controller.animateTo(0.94, curve: Curves.easeOut);
+
+    await _controller.animateTo(1.03, curve: Curves.easeOutBack);
+
+    await _controller.animateTo(1, curve: Curves.easeOut);
 
     widget.onTap();
   }
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedScale(
-      scale: _scale,
-      duration: const Duration(milliseconds: 120),
-      curve: Curves.easeOut,
+    return ScaleTransition(
+      scale: _controller,
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           borderRadius: widget.borderRadius,
-          splashColor: Theme.of(context).primaryColor.withValues(alpha: 0.15),
+          splashColor: Theme.of(context).primaryColor.withValues(alpha: .15),
           highlightColor: Colors.transparent,
-          onTap: () {},
-          onTapDown: _tapDown,
-          onTapCancel: _tapCancel,
-          onTapUp: _tapUp,
+          onTap: _animate,
           child: widget.child,
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../shared/widgets/category_card.dart';
+import '../../shared/navigation/app_page_route.dart';
 
 import '../categories/basic_needs_screen.dart';
 import '../categories/feelings_screen.dart';
@@ -41,9 +42,7 @@ class HomeScreen extends StatelessWidget {
                       onTap: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(
-                            builder: (_) => const BasicNeedsScreen(),
-                          ),
+                          AppPageRoute(page: const BasicNeedsScreen()),
                         );
                       },
                     ),
@@ -54,9 +53,7 @@ class HomeScreen extends StatelessWidget {
                       onTap: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(
-                            builder: (_) => const FeelingsScreen(),
-                          ),
+                          AppPageRoute(page: const FeelingsScreen()),
                         );
                       },
                     ),
@@ -67,9 +64,7 @@ class HomeScreen extends StatelessWidget {
                       onTap: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(
-                            builder: (_) => const EmergencyScreen(),
-                          ),
+                          AppPageRoute(page: const EmergencyScreen()),
                         );
                       },
                     ),
@@ -80,9 +75,7 @@ class HomeScreen extends StatelessWidget {
                       onTap: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(
-                            builder: (_) => const AdditionalNeedsScreen(),
-                          ),
+                          AppPageRoute(page: const AdditionalNeedsScreen()),
                         );
                       },
                     ),
