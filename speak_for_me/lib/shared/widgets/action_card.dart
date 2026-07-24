@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
+import 'animated_card.dart';
 
 class ActionCard extends StatelessWidget {
   final IconData icon;
@@ -16,18 +17,14 @@ class ActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: AppColors.card,
-      elevation: 4,
-      shadowColor: Colors.black12,
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
+    return AnimatedCard(
+      onTap: onTap,
+      child: Material(
+        color: AppColors.card,
+        elevation: 4,
+        shadowColor: Colors.black12,
         borderRadius: BorderRadius.circular(20),
-        splashColor: AppColors.primary.withValues(alpha: 0.15),
-        highlightColor: Colors.transparent,
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 150),
+        child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
