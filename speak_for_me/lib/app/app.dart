@@ -12,13 +12,7 @@ class SpeakForMeApp extends StatelessWidget {
       title: 'SpeakForMe',
       debugShowCheckedModeBanner: false,
 
-      theme: ThemeData(
-        scaffoldBackgroundColor: AppColors.background,
-
-        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
-
-        useMaterial3: true,
-      ),
+      theme: AppTheme.light,
 
       home: const SplashScreen(),
     );

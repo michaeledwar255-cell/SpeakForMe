@@ -21,26 +21,38 @@ class ActionCard extends StatelessWidget {
       onTap: onTap,
       child: Material(
         color: AppColors.card,
-        elevation: 4,
-        shadowColor: Colors.black12,
-        borderRadius: BorderRadius.circular(20),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+        elevation: 6,
+        shadowColor: Colors.black.withValues(alpha: .08),
+        borderRadius: BorderRadius.circular(24),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: AppColors.border, width: 1),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, size: 42, color: AppColors.primary),
+              Container(
+                width: 62,
+                height: 62,
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: .08),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, size: 32, color: AppColors.primary),
+              ),
 
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
 
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.text,
-                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontSize: 16, height: 1.25),
               ),
             ],
           ),
