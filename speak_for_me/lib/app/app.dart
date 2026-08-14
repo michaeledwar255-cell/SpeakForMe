@@ -10,6 +10,7 @@ class SpeakForMeApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'SpeakForMe',
+
       debugShowCheckedModeBanner: false,
 
       theme: AppTheme.light,

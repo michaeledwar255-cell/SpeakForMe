@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/models/communication_item.dart';
+import '../../services/app_settings_service.dart';
 import '../../services/text_to_speech_service.dart';
 import '../../shared/widgets/action_card.dart';
 
@@ -17,9 +18,13 @@ class CategoryScreen extends StatefulWidget {
 class _CategoryScreenState extends State<CategoryScreen> {
   final TextToSpeechService tts = TextToSpeechService();
 
+  final AppSettingsService settings = AppSettingsService.instance;
+
   @override
   void initState() {
     super.initState();
+
+    settings.load();
     tts.initialize();
   }
 
@@ -32,7 +37,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+      appBar: AppBar(title: Text(widget.title), centerTitle: true),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(14, 10, 14, 14),

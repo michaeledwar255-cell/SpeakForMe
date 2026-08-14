@@ -1,5 +1,7 @@
 import 'package:flutter_tts/flutter_tts.dart';
 
+import 'app_settings_service.dart';
+
 class TextToSpeechService {
   final FlutterTts _tts = FlutterTts();
 
@@ -17,10 +19,15 @@ class TextToSpeechService {
   }
 
   Future<void> speak(String text) async {
-    // وقف أي نطق حالي
+    final settings = AppSettingsService.instance;
+
+    if (!settings.soundEnabled) {
+      await _tts.stop();
+      return;
+    }
+
     await _tts.stop();
 
-    // ابدأ الجملة الجديدة
     await _tts.speak(text);
   }
 

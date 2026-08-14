@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
   // Primary
@@ -29,6 +30,8 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
 
+      fontFamily: GoogleFonts.cairo().fontFamily,
+
       scaffoldBackgroundColor: AppColors.background,
 
       colorScheme: ColorScheme.fromSeed(
@@ -38,8 +41,13 @@ class AppTheme {
         surface: AppColors.surface,
       ),
 
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {TargetPlatform.android: CupertinoPageTransitionsBuilder()},
+      ),
+
       appBarTheme: const AppBarTheme(
-        backgroundColor: Colors.transparent,
+        backgroundColor: AppColors.surface,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
         scrolledUnderElevation: 0,
@@ -60,6 +68,23 @@ class AppTheme {
           side: const BorderSide(color: AppColors.border),
         ),
       ),
+
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+      ),
+
+      inputDecorationTheme: InputDecorationTheme(
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+
+      dividerColor: AppColors.border,
 
       textTheme: const TextTheme(
         headlineMedium: TextStyle(

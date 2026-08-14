@@ -4,10 +4,12 @@ import '../../app/theme.dart';
 import '../../shared/navigation/app_page_route.dart';
 import '../../shared/widgets/category_card.dart';
 
+import '../about/about_screen.dart';
 import '../categories/additional_needs_screen.dart';
 import '../categories/basic_needs_screen.dart';
 import '../categories/emergency_screen.dart';
 import '../categories/feelings_screen.dart';
+import '../settings/settings_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -15,7 +17,34 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("SpeakForMe")),
+      appBar: AppBar(
+        title: const Text("SpeakForMe"),
+        centerTitle: true,
+
+        actions: [
+          IconButton(
+            tooltip: "الإعدادات",
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () {
+              Navigator.push(
+                context,
+                AppPageRoute(page: const SettingsScreen()),
+              );
+            },
+          ),
+
+          IconButton(
+            tooltip: "عن التطبيق",
+            icon: const Icon(Icons.info_outline_rounded),
+            onPressed: () {
+              Navigator.push(context, AppPageRoute(page: const AboutScreen()));
+            },
+          ),
+
+          const SizedBox(width: 6),
+        ],
+      ),
+
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
@@ -56,6 +85,7 @@ class HomeScreen extends StatelessWidget {
                         );
                       },
                     ),
+
                     CategoryCard(
                       title: "المشاعر",
                       icon: Icons.sentiment_satisfied_alt_rounded,
@@ -66,6 +96,7 @@ class HomeScreen extends StatelessWidget {
                         );
                       },
                     ),
+
                     CategoryCard(
                       title: "الطوارئ",
                       icon: Icons.local_hospital_rounded,
@@ -76,6 +107,7 @@ class HomeScreen extends StatelessWidget {
                         );
                       },
                     ),
+
                     CategoryCard(
                       title: "احتياجات\nإضافية",
                       icon: Icons.widgets_rounded,

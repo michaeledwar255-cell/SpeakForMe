@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../services/app_settings_service.dart';
+
 class AnimatedCard extends StatefulWidget {
   final Widget child;
   final VoidCallback onTap;
@@ -35,7 +37,11 @@ class _AnimatedCardState extends State<AnimatedCard>
   }
 
   Future<void> _animate() async {
-    await HapticFeedback.selectionClick();
+    final settings = AppSettingsService.instance;
+
+    if (settings.vibrationEnabled) {
+      await HapticFeedback.selectionClick();
+    }
 
     await _controller.animateTo(0.94, curve: Curves.easeOut);
 
